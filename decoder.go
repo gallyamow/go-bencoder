@@ -100,6 +100,7 @@ func (d *decoder) decodeArray() ([]any, error) {
 		if err != nil {
 			return nil, err
 		} else if next == 'e' {
+			_, _ = d.rdr.ReadByte() // завершающий 'e'
 			break
 		}
 	}
@@ -139,6 +140,7 @@ func (d *decoder) decodeDict() (map[string]any, error) {
 		if err != nil {
 			return nil, err
 		} else if next == 'e' {
+			_, _ = d.rdr.ReadByte() // завершающий 'e'
 			break
 		}
 	}
